@@ -17,42 +17,52 @@
     background: #fdfdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cg id='a' fill='none' stroke='%23cfdcec' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='1.3' d='M353 83q-2 1-5-1t-2-6 8-3 7 7-5 9-12-3-4-14 15-6 13 13-9 15-19-4-5-20 21-8 19 17-11 22-28-7-7-28M155 186q14-4 19-9t15-13 19 1 16 16 12 7 17 20 0 27-20-5 11-23 37-6 24 1 12-11 17-10 27-1 22 18-8 20-12-13 19-22 26-11 13-8 13-5 12 4 14 6 13 5M200 284q0 0 11-3t12-1-17 9-16 6 21-5 20-5-24 10-24 12 27-8 28-8-30 13-28 12 33-11 30-9-28 14-27 12 32-10 30-9-29 12-28 12 25-7 24-5-21 10-18 9 18-5 16-4-10 6-8 5M197 3q0 1 6 6t6 6-13-6-12-4 12 8 11 7-12-4-10-3 12 8 10 9-12-4-12-5 5 5 7 5M28 294q22 6 1 5t-2 3 2 4-5 4 3 6 0 4 2 4-1 5 3 6 0 4 4 4M280 20q6 3 8-1t7-3 9-4 11-1 9-3 8-2 9-3M312 260q1-1 2 1t0 4-4 1-4-6 5-4 7 4M40 31q3 4 9 0t10 1 10 1 9 1M409 371q1 1-8 7t-9 8 10 1 10-1-6 6-6 6 9 2 9 2'/%3E%3Cpath stroke-width='1.8' d='M28 114q10-5 10-15t-5-8-7 15 12 7 11-12-5-7-6 14 10 4 13-21-5-11-6 18 10 13 11-12-3-8-6 13 11 7 14-16-5-10-7 15 9 9 13-17-4-10-6 15 12 8 13-19-6-12-7 18 12 10 13-18-2-12-6 18 10 12M92 272q-3 6-3 22t-8 20-4 8 13 14 21 17 0 22-11 15-4 11 2 25 18 17 11-7-12-9-15 10M355 289q1-1 1 12t3 29 3 15-10-9-22-21-12-12 15 0 32 5 16 5-14 7-27 11-11 5 6-11 13-22 4-10M252 71q2 15-17 11t-9-13 17-2 3 15-13 2-9-17 17 2 1 13-17-7 8-11 18 10M286 399q4 7 10 0t11 3 9 3 8 1 9 0M32 388q7-5 5-7t-5-1-3 6 9 0 8-11-4-2-1 8 7-1 4-12-5-4-1 10 10 0M330 406q-1 0-3-2t1-4 5 1 2 6-5 4-7-6 2-8 10 1 4 10-9 7'/%3E%3Cpath stroke-width='2.3' d='M25 182q1 1 1 18t0 18 12-15 11-15 5 20 5 20 9-15 10-17 3 15 2 15 13-15 13-15 0 17 1 19 10-14 10-16M298 105q5 6 14 2t5-7-12 0-2 10 13 4 3-5-11 0-1 11 14 4 6-7-12 1-2 11 16 4 4-7-14 0 0 12M158 253q-1-1 0-3t4-2 3 4-5 6-6-3 1-9 9-3 5 10M406 235q-3 5 4 7t4 8 2 7 2 7M150 359q7 0 11 2t9 2 8 6 8 8 5 7 3 5M188 369q0 1 2 7t4 10 2 6-4 2-9 3-6 3M107 38q4-6 6-2t-3 6-3-4 8-1-3 5-5-4'/%3E%3C/g%3E%3Cuse href='%23a' x='-420' y='0'/%3E%3Cuse href='%23a' x='0' y='-420'/%3E%3Cuse href='%23a' x='-420' y='-420'/%3E%3Cuse href='%23a' x='420' y='-420'/%3E%3C/svg%3E");
   }
 
-  .sheet { position: relative; width: min(100%, 860px); margin: 0 auto; aspect-ratio: 1; container-type: inline-size; }
-  .st { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r));
-        display: flex; align-items: center; gap: 1.2cqw; width: max-content; color: inherit; text-decoration: none; }
+  /* The sheet. Every sticker is sized in em; its font-size sets its scale. */
+  .sheet { position: relative; width: min(100%, 860px); margin: 0 auto; aspect-ratio: 1 / 0.8; container-type: inline-size; }
+  .st {
+    position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r)); font-size: calc(var(--s, 1) * 1cqw);
+    display: flex; align-items: center; width: max-content; margin: 0; text-decoration: none; line-height: 1;
+    border: 0.85em solid #fff; box-shadow: 0 0.1em 0.15em rgba(0,0,0,.25), 0 0.5em 1.1em rgba(0,0,0,.22);
+  }
   .st img { display: block; height: auto; }
-  .st { background: #fff; padding: 1.6cqw 2.2cqw; border-radius: 3cqw; box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 5px 10px rgba(0,0,0,.2); }
-  .pizza { padding: 1.2cqw; border-radius: 3.4cqw; }
-  h1.st { padding: 2.4cqw 3.6cqw; }
-  .st.commons, .st.cotton { background: none; padding: 0; border-radius: 0; box-shadow: none; filter: url(#diecut); }
   a.st:active { transform: rotate(var(--r)) translateY(-2px); }
-  a.st:focus-visible { outline: 3px solid #1f4fa3; outline-offset: 12px; border-radius: 8px; }
+  a.st:focus-visible { outline: 3px solid #1f4fa3; outline-offset: 6px; }
 
-  h1.st { --x: 4%; --y: 5%; --r: -2deg; margin: 0; display: block; font-weight: 800; font-size: 9.5cqw; line-height: 0.95; letter-spacing: -0.02em; }
-  h1.st small { display: block; margin-top: 0.5em; font-size: 0.3em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  /* Grand Royale LLC: black label, cream keyline */
+  .llc { --x: 4%; --y: 4%; --r: -2deg; display: block; background: #111; color: #fdfdfb; border-radius: 2.6em; padding: 2.3em 3.4em 2.2em;
+         outline: 0.22em solid #f3ecde; outline-offset: -1.15em; }
+  .llc b { display: block; font-size: 7.6em; font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; }
+  .llc small { display: block; margin-top: 0.75em; font-size: 2em; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #f3ecde; }
 
-  .pizza   { --x: 58%; --y: 25%; --r: 5deg; }
-  .pizza img { width: 38cqw; }
-  .commons { --x: 5%;  --y: 31%; --r: -3deg; flex-direction: column; align-items: center; }
-  .commons img { width: 13cqw; }
-  .commons span { font-family: "Playfair Display", "Bodoni 72", Didot, Georgia, serif; font-weight: 900; font-size: 4cqw; line-height: 1; letter-spacing: 0.01em; color: #1a1915; white-space: nowrap; }
-  .angel   { --x: 43%; --y: 58%; --r: 3deg; }
-  .angel img { width: 14cqw; }
-  .angel span { font: 700 7cqw/1 Figtree, system-ui, sans-serif; letter-spacing: -0.02em; color: #2b4a70; }
-  .cotton  { --x: 6%;  --y: 78%; --r: -3deg; }
-  .cotton img { width: 11cqw; }
-  .cotton span { font: 700 9cqw/1 Gaegu, Figtree, system-ui, sans-serif; letter-spacing: -0.01em; color: #1f2327; -webkit-text-stroke: 0.05em currentColor; }
-  .cotton span b { font-weight: inherit; color: #4f6f96; }
+  /* Grand Royale Pizza: its own sticker art */
+  .pizza { --x: 60%; --y: 23%; --r: 5deg; background: #fff; border-width: 0.35em; border-radius: 2.4em; }
+  .pizza img { width: 35em; }
+
+  /* The Petoskey Commons: cream nameplate, the C over the name */
+  .commons { --x: 3%; --y: 28%; --r: -3deg; flex-direction: column; background: #f3ecde; color: #1a1915; border-radius: 0.9em; padding: 0.9em 2.6em 1.9em; }
+  .commons img { width: 9.5em; }
+  .commons span { font-family: "Playfair Display", "Bodoni 72", Didot, Georgia, serif; font-weight: 900; font-size: 4.1em; letter-spacing: 0.01em; white-space: nowrap;
+                  padding-bottom: 0.32em; border-bottom: 0.14em double #1a1915; }
+
+  /* Softcotton: the white heart on balloon blue */
+  .cotton { --x: 46%; --y: 55%; --r: 3deg; background: #4f6f96; color: #fff; border-radius: 9em; padding: 1.1em 3.6em 1.1em 1.4em; gap: 0.4em; }
+  .cotton img { width: 9.5em; }
+  .cotton span { position: relative; font-family: Gaegu, Figtree, system-ui, sans-serif; font-weight: 700; font-size: 8.4em; letter-spacing: -0.01em; -webkit-text-stroke: 0.045em currentColor; padding-bottom: 0.08em; }
+  .cotton svg { position: absolute; left: 0; bottom: -0.02em; width: 42%; height: 0.2em; overflow: visible; }
+  .cotton svg path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; opacity: .8; }
+
+  /* Angeleye: navy, the eye on its own cream tile */
+  .angel { --x: 4%; --y: 66%; --r: -4deg; background: #2b4a70; color: #fbf8f3; border-radius: 4.2em; padding: 1.4em 3.8em 1.4em 1.4em; gap: 1.7em; }
+  .angel img { width: 11em; border-radius: 2.4em; }
+  .angel span { font-weight: 700; font-size: 6.4em; letter-spacing: -0.02em; }
 
   @media (max-width: 700px) {
-    .sheet { aspect-ratio: auto; padding: 8vw 5vw 4vw; display: block; container-type: normal; }
-    .st { position: relative; left: auto; top: auto; margin: 0 0 9vw var(--m, 0); gap: 2.5vw; padding: 3vw 4vw; border-radius: 6vw; }
-    .pizza { padding: 2.5vw; } h1.st { padding: 4vw 5vw; } .st.commons, .st.cotton { padding: 0; }
-    h1.st { font-size: 9.5vw; --m: 0; margin-bottom: 9vw; }
-    .pizza   { --m: 22vw; } .pizza img { width: 54vw; }
-    .commons { --m: 3vw; } .commons img { width: 24vw; } .commons span { font-size: 6.2vw; }
-    .angel   { --m: 8vw; } .angel img { width: 18vw; } .angel span { font-size: 9.5vw; }
-    .cotton  { --m: 2vw; } .cotton img { width: 15vw; } .cotton span { font-size: 11.5vw; }
+    .sheet { aspect-ratio: 1 / 2.02; }
+    .llc     { --s: 1.3;  --x: 5%;  --y: 2%; }
+    .pizza   { --s: 1.9;  --x: 27%; --y: 16%; }
+    .commons { --s: 1.6;  --x: 5%;  --y: 44%; }
+    .cotton  { --s: 1.7;  --x: 9%;  --y: 65%; }
+    .angel   { --s: 1.8;  --x: 5%;  --y: 81%; }
   }
 
   footer { padding: 1.5rem max(4%, calc((100% - 860px) / 2 + 2rem)) 2.5rem; background: #111; color: #c9c4ba; font-size: 0.875rem; }
@@ -63,22 +73,8 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="diecut" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2400" height="1800" color-interpolation-filters="sRGB">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="fat"/>
-    <feGaussianBlur in="fat" stdDeviation="6" result="soft"/>
-    <feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="14" intercept="-3.5"/></feComponentTransfer>
-    <feGaussianBlur in="edge" stdDeviation="4" result="sb"/>
-    <feOffset in="sb" dy="4" result="so"/>
-    <feComponentTransfer in="so" result="shadow"><feFuncA type="linear" slope="0.32"/></feComponentTransfer>
-    <feFlood flood-color="#fff"/>
-    <feComposite in2="edge" operator="in" result="white"/>
-    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-</svg>
-
 <main class="sheet">
-  <h1 class="st">Grand Royale LLC <small>Petoskey, Michigan</small></h1>
+  <h1 class="st llc"><b>Grand Royale LLC</b><small>Petoskey, Michigan</small></h1>
 
   <a class="st pizza" href="https://grandroyalepizza.com/">
     <img src="logos/grand-royale-pizza.svg" width="281" height="204" alt="Grand Royale Pizza">
@@ -89,14 +85,14 @@
     <span>The Petoskey Commons</span>
   </a>
 
+  <a class="st cotton" href="https://softcotton.co/">
+    <img src="logos/softcotton.svg" width="100" height="100" alt="">
+    <span>softcotton<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 14 2, 22 9, 34 5 S 56 2, 68 6 S 88 8, 98 4"/></svg></span>
+  </a>
+
   <a class="st angel" href="https://angeleye.care/">
     <img src="logos/angeleye.svg" width="1200" height="1200" alt="">
     <span>Angeleye</span>
-  </a>
-
-  <a class="st cotton" href="https://softcotton.co/">
-    <img src="logos/softcotton.svg" width="100" height="100" alt="">
-    <span><b>soft</b>cotton</span>
   </a>
 </main>
 
