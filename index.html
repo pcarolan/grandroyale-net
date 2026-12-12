@@ -2,13 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=https://grandroyalepizza.com/">
-<link rel="canonical" href="https://grandroyalepizza.com/">
-<meta name="robots" content="noindex">
-<title>Grand Royale Pizza</title>
-<script>location.replace("https://grandroyalepizza.com/" + location.pathname.replace(/^\/+/, "") + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Royale LLC</title>
+<meta name="description" content="Grand Royale LLC is a Michigan company in Petoskey. It builds and runs Angeleye, the Petoskey Commons, Grand Royale Pizza and Softcotton.">
+<link rel="canonical" href="https://grandroyale.net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --paper: #faf8f4; --ink: #1c1a17; --soft: #5f5a52; --rule: #ddd7cc;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #151412; --ink: #f1ede6; --soft: #a8a196; --rule: #34312c; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1.0625rem/1.55 Figtree, system-ui, sans-serif;
+  }
+  main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+  main { padding-top: clamp(3rem, 12vh, 7rem); }
+  h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1rem; }
+  .lede { font-size: 1.1875rem; color: var(--soft); margin: 0 0 3.5rem; max-width: 32rem; }
+  h2 { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0 0 0.5rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid var(--rule); }
+  li:last-child { border-bottom: 1px solid var(--rule); }
+  li a { display: block; padding: 1.125rem 0; color: inherit; text-decoration: none; }
+  .name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; font-weight: 600; font-size: 1.25rem; }
+  .name span:last-child { font-weight: 400; font-size: 0.9375rem; color: var(--soft); }
+  .what { color: var(--soft); margin: 0.125rem 0 0; }
+  li a:hover .name span:first-child, li a:focus-visible .name span:first-child { text-decoration: underline; text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  footer { padding-top: 3.5rem; padding-bottom: 3rem; color: var(--soft); font-size: 0.9375rem; }
+  footer p { margin: 0 0 0.25rem; }
+</style>
 </head>
-<body style="margin:0;background:#fff;color:#1a1a1a;font-family:Courier,monospace;padding:24px">
-<p>Grand Royale Pizza moved next door: <a href="https://grandroyalepizza.com/">grandroyalepizza.com</a></p>
+<body>
+<main>
+  <h1>Grand Royale LLC</h1>
+  <p class="lede">A Michigan limited liability company in Petoskey. It builds and runs the businesses below.</p>
+
+  <h2>Businesses</h2>
+  <ul>
+    <li><a href="https://angeleye.care/">
+      <div class="name"><span>Angeleye</span><span>angeleye.care</span></div>
+      <p class="what">One place for a family caring for a parent: goals, tasks and appointments.</p>
+    </a></li>
+    <li><a href="https://petoskeycommons.com/">
+      <div class="name"><span>The Petoskey Commons</span><span>petoskeycommons.com</span></div>
+      <p class="what">A local newspaper for Petoskey, Michigan, written by its readers.</p>
+    </a></li>
+    <li><a href="https://grandroyalepizza.com/">
+      <div class="name"><span>Grand Royale Pizza</span><span>grandroyalepizza.com</span></div>
+      <p class="what">Pizza, coming soon to Petoskey, Michigan.</p>
+    </a></li>
+    <li><a href="https://softcotton.co/">
+      <div class="name"><span>Softcotton</span><span>softcotton.co</span></div>
+      <p class="what">Clothing for sensory, autistic and all kids.</p>
+    </a></li>
+  </ul>
+</main>
+<footer>
+  <p>&copy; 2026 Grand Royale LLC. Petoskey, Michigan.</p>
+  <p>Angeleye, the Petoskey Commons, Grand Royale Pizza and Softcotton are businesses of Grand Royale LLC.</p>
+</footer>
 </body>
 </html>
