@@ -8,67 +8,202 @@
 <link rel="canonical" href="https://grandroyale.net/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bowlby+One&family=Figtree:ital,wght@0,400;0,600;0,800;1,800&family=Libre+Baskerville:wght@700&display=swap">
 <style>
-  :root {
-    --paper: #faf8f4; --ink: #1c1a17; --soft: #5f5a52; --rule: #ddd7cc;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #151412; --ink: #f1ede6; --soft: #a8a196; --rule: #34312c; }
-  }
+  :root { --ink:#111; --blue:#1f4fa3; --orange:#f28c1c; --red:#c8201c; --paper:#fdfdfb; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 400 1.0625rem/1.55 Figtree, system-ui, sans-serif;
+  body { margin: 0; background: #0d0d0d; color: #b9b4aa; font: 400 0.9375rem/1.55 Figtree, system-ui, sans-serif; overflow-x: hidden; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .sheet {
+    position: relative; width: min(92vw, 860px); aspect-ratio: 1; margin: clamp(1rem, 5vh, 3rem) auto 0;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 28 49'%3E%3Cpath fill='%23d3e4f2' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");
   }
-  main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
-  main { padding-top: clamp(3rem, 12vh, 7rem); }
-  h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 1rem; }
-  .lede { font-size: 1.1875rem; color: var(--soft); margin: 0 0 3.5rem; max-width: 32rem; }
-  h2 { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0 0 0.5rem; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { border-top: 1px solid var(--rule); }
-  li:last-child { border-bottom: 1px solid var(--rule); }
-  li a { display: block; padding: 1.125rem 0; color: inherit; text-decoration: none; }
-  .name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; font-weight: 600; font-size: 1.25rem; }
-  .name span:last-child { font-weight: 400; font-size: 0.9375rem; color: var(--soft); }
-  .what { color: var(--soft); margin: 0.125rem 0 0; }
-  li a:hover .name span:first-child, li a:focus-visible .name span:first-child { text-decoration: underline; text-underline-offset: 0.2em; }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  footer { padding-top: 3.5rem; padding-bottom: 3rem; color: var(--soft); font-size: 0.9375rem; }
-  footer p { margin: 0 0 0.25rem; }
+  .st { position: absolute; left: var(--x); top: var(--y); width: var(--w); transform: rotate(var(--r)); display: block; color: inherit; text-decoration: none; }
+  .st svg { display: block; width: 100%; height: auto; overflow: visible; }
+  a.st:active { transform: rotate(var(--r)) translateY(-2px); }
+  a.st:focus-visible { outline: 3px solid var(--blue); outline-offset: 10px; border-radius: 8px; }
+
+  .word    { --x: 40%; --y: 5%;  --w: 55%; --r: 2deg; }
+  .pizza   { --x: 6%;  --y: 4%;  --w: 26%; --r: -6deg; }
+  .angel   { --x: 5%;  --y: 41%; --w: 28%; --r: -4deg; }
+  .commons { --x: 37%; --y: 34%; --w: 45%; --r: -3deg; }
+  .seal    { --x: 79%; --y: 55%; --w: 16%; --r: 9deg; }
+  .cotton  { --x: 39%; --y: 59%; --w: 37%; --r: 4deg; }
+  .label   { --x: 5%;  --y: 77%; --w: 33%; --r: -2deg; }
+
+  .base { position: absolute; left: 0; right: 4%; bottom: 3.5%; display: flex; align-items: center; gap: 0.75em; color: var(--ink);
+          font: italic 800 clamp(0.75rem, 2.3vw, 1.3rem)/1 Figtree, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+  .base::before { content: ""; flex: 1; height: 0.28em; background: var(--ink); }
+
+  @media (max-width: 640px) {
+    .sheet { aspect-ratio: 1 / 2; width: 94vw; }
+    .word    { --x: 6%;  --y: 2.5%; --w: 88%; --r: -2deg; }
+    .pizza   { --x: 4%;  --y: 23%;  --w: 43%; --r: -6deg; }
+    .angel   { --x: 51%; --y: 25%;  --w: 45%; --r: 5deg; }
+    .commons { --x: 6%;  --y: 49%;  --w: 88%; --r: -3deg; }
+    .cotton  { --x: 3%;  --y: 70%;  --w: 60%; --r: 4deg; }
+    .seal    { --x: 66%; --y: 72%;  --w: 30%; --r: 9deg; }
+    .label   { --x: 6%;  --y: 89.5%; --w: 72%; --r: -2deg; }
+    .base    { bottom: 1.8%; }
+  }
+
+  footer { width: min(92vw, 860px); margin: 0 auto; padding: 1.5rem 0 3rem; }
+  footer p { margin: 0 0 0.35rem; }
+  footer a { color: #e9e4da; }
+  @media (prefers-reduced-motion: reduce) { a.st:active { transform: rotate(var(--r)); } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Grand Royale LLC</h1>
-  <p class="lede">A Michigan limited liability company in Petoskey. It builds and runs the businesses below.</p>
 
-  <h2>Businesses</h2>
-  <ul>
-    <li><a href="https://angeleye.care/">
-      <div class="name"><span>Angeleye</span><span>angeleye.care</span></div>
-      <p class="what">One place for a family caring for a parent: goals, tasks and appointments.</p>
-    </a></li>
-    <li><a href="https://petoskeycommons.com/">
-      <div class="name"><span>The Petoskey Commons</span><span>petoskeycommons.com</span></div>
-      <p class="what">A local newspaper for Petoskey, Michigan, written by its readers.</p>
-    </a></li>
-    <li><a href="https://grandroyalepizza.com/">
-      <div class="name"><span>Grand Royale Pizza</span><span>grandroyalepizza.com</span></div>
-      <p class="what">Pizza, coming soon to Petoskey, Michigan.</p>
-    </a></li>
-    <li><a href="https://softcotton.co/">
-      <div class="name"><span>Softcotton</span><span>softcotton.co</span></div>
-      <p class="what">Clothing for sensory, autistic and all kids.</p>
-    </a></li>
-  </ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="diecut" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="fat"/>
+    <feGaussianBlur in="fat" stdDeviation="3" result="soft"/>
+    <feComponentTransfer in="soft" result="edge"><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>
+    <feGaussianBlur in="edge" stdDeviation="3.5" result="sb"/>
+    <feOffset in="sb" dy="4" result="so"/>
+    <feComponentTransfer in="so" result="shadow"><feFuncA type="linear" slope="0.34"/></feComponentTransfer>
+    <feFlood flood-color="#fff"/>
+    <feComposite in2="edge" operator="in" result="white"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</svg>
+
+<main class="sheet">
+  <h1 class="vh">Grand Royale LLC</h1>
+
+  <div class="st word">
+    <svg viewBox="0 0 520 252" role="img" aria-label="Grand Royale LLC, Petoskey, Michigan">
+      <g filter="url(#diecut)" font-family="'Bowlby One','Arial Black',Impact,sans-serif">
+        <g fill="#1f4fa3" transform="translate(6 6)">
+          <text x="10" y="102" font-size="118" textLength="500" lengthAdjust="spacingAndGlyphs">GRAND</text>
+          <text x="10" y="204" font-size="118" textLength="500" lengthAdjust="spacingAndGlyphs">ROYALE</text>
+        </g>
+        <g fill="#111">
+          <text x="10" y="102" font-size="118" textLength="500" lengthAdjust="spacingAndGlyphs">GRAND</text>
+          <text x="10" y="204" font-size="118" textLength="500" lengthAdjust="spacingAndGlyphs">ROYALE</text>
+          <text x="12" y="246" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="27" textLength="496" lengthAdjust="spacing">LLC &#183; PETOSKEY, MICHIGAN</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <a class="st pizza" href="https://grandroyalepizza.com/">
+    <span class="vh">Grand Royale Pizza, coming soon to Petoskey, Michigan</span>
+    <svg viewBox="0 0 300 350" aria-hidden="true">
+      <g filter="url(#diecut)" stroke="#111" stroke-linejoin="round">
+        <path d="M30 70 Q150 20 270 70 L150 335 Z" fill="#f4b92e" stroke-width="5"/>
+        <path d="M22 72 Q150 12 278 72 L266 97 Q150 45 34 97 Z" fill="#c98a3c" stroke-width="5"/>
+        <circle cx="108" cy="124" r="19" fill="#c8201c" stroke-width="4"/>
+        <circle cx="194" cy="122" r="17" fill="#c8201c" stroke-width="4"/>
+        <circle cx="150" cy="272" r="13" fill="#c8201c" stroke-width="4"/>
+        <g transform="rotate(-5 150 197)">
+          <rect x="6" y="160" width="288" height="76" rx="6" fill="#c8201c" stroke-width="5"/>
+          <g stroke="none" fill="#fff" text-anchor="middle">
+            <text x="150" y="197" font-family="'Alfa Slab One',Rockwell,Georgia,serif" font-size="31" textLength="256" lengthAdjust="spacingAndGlyphs">GRAND ROYALE</text>
+            <text x="150" y="224" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="17" textLength="236" lengthAdjust="spacing">PIZZA &#183; COMING SOON</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </a>
+
+  <a class="st angel" href="https://angeleye.care/">
+    <span class="vh">Angeleye: one place for a family caring for a parent</span>
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <defs>
+        <path id="ae-top" d="M46 150 A104 104 0 0 1 254 150"/>
+        <path id="ae-bot" d="M34 150 A116 116 0 0 0 266 150"/>
+      </defs>
+      <g filter="url(#diecut)">
+        <circle cx="150" cy="150" r="141" fill="#1f4fa3" stroke="#111" stroke-width="5"/>
+        <circle cx="150" cy="150" r="92" fill="#f6f1e4" stroke="#111" stroke-width="4"/>
+        <ellipse cx="150" cy="93" rx="40" ry="10" fill="none" stroke="#e8a521" stroke-width="7"/>
+        <path d="M74 155 Q150 92 226 155 Q150 218 74 155Z" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="150" cy="155" r="29" fill="#1f4fa3" stroke="#111" stroke-width="4"/>
+        <circle cx="150" cy="155" r="12" fill="#111"/>
+        <circle cx="159" cy="146" r="5" fill="#fff"/>
+        <g fill="#fff" text-anchor="middle">
+          <text font-family="'Bowlby One','Arial Black',Impact,sans-serif" font-size="33" letter-spacing="3"><textPath href="#ae-top" startOffset="50%">ANGELEYE</textPath></text>
+          <text font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="15" letter-spacing="1.5"><textPath href="#ae-bot" startOffset="50%">A FAMILY CARING FOR A PARENT</textPath></text>
+        </g>
+      </g>
+    </svg>
+  </a>
+
+  <a class="st commons" href="https://petoskeycommons.com/">
+    <span class="vh">The Petoskey Commons: a local newspaper, written by its readers</span>
+    <svg viewBox="0 0 460 210" aria-hidden="true">
+      <g filter="url(#diecut)">
+        <rect x="5" y="5" width="450" height="200" fill="#f6f1e4" stroke="#111" stroke-width="4"/>
+        <g stroke="#111" stroke-width="2.5">
+          <path d="M20 46H440M20 52H440M20 152H440M20 158H440"/>
+        </g>
+        <g fill="#111" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="15" letter-spacing="1.5">
+          <text x="22" y="33">PETOSKEY, MICHIGAN</text>
+          <text x="438" y="33" text-anchor="end">5 P.M. EDITION</text>
+          <text x="230" y="187" text-anchor="middle" textLength="404" lengthAdjust="spacing">A LOCAL NEWSPAPER, WRITTEN BY ITS READERS</text>
+        </g>
+        <text x="230" y="117" text-anchor="middle" fill="#111" font-family="'Libre Baskerville',Baskerville,Georgia,serif" font-weight="700" font-size="40" textLength="410" lengthAdjust="spacingAndGlyphs">The Petoskey Commons</text>
+      </g>
+    </svg>
+  </a>
+
+  <a class="st cotton" href="https://softcotton.co/">
+    <span class="vh">Softcotton: clothing for sensory, autistic and all kids</span>
+    <svg viewBox="0 0 380 230" aria-hidden="true">
+      <g filter="url(#diecut)">
+        <g fill="#e4f1fb" stroke="#1f4fa3" stroke-width="10">
+          <circle cx="95" cy="132" r="58"/><circle cx="160" cy="88" r="62"/><circle cx="236" cy="92" r="58"/><circle cx="296" cy="136" r="54"/>
+          <rect x="62" y="126" width="268" height="66" rx="33"/>
+        </g>
+        <g fill="#e4f1fb">
+          <circle cx="95" cy="132" r="58"/><circle cx="160" cy="88" r="62"/><circle cx="236" cy="92" r="58"/><circle cx="296" cy="136" r="54"/>
+          <rect x="62" y="126" width="268" height="66" rx="33"/>
+        </g>
+        <g fill="#1f4fa3" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="800">
+          <text x="194" y="138" font-size="50" textLength="226" lengthAdjust="spacingAndGlyphs">softcotton</text>
+          <text x="194" y="166" font-size="15" textLength="222" lengthAdjust="spacing">for sensory, autistic &amp; all kids</text>
+        </g>
+      </g>
+    </svg>
+  </a>
+
+  <div class="st seal">
+    <svg viewBox="0 0 220 220" role="img" aria-label="Grand Royale LLC seal">
+      <defs>
+        <path id="gr-top" d="M30 110 A80 80 0 0 1 190 110"/>
+        <path id="gr-bot" d="M21 110 A89 89 0 0 0 199 110"/>
+      </defs>
+      <g filter="url(#diecut)">
+        <circle cx="110" cy="110" r="105" fill="#f28c1c" stroke="#111" stroke-width="5"/>
+        <circle cx="110" cy="110" r="60" fill="#111"/>
+        <text x="110" y="130" text-anchor="middle" fill="#fff" font-family="'Bowlby One','Arial Black',Impact,sans-serif" font-size="54">GR</text>
+        <g fill="#111" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="18" letter-spacing="1.5">
+          <text><textPath href="#gr-top" startOffset="50%">GRAND ROYALE LLC</textPath></text>
+          <text><textPath href="#gr-bot" startOffset="50%">PETOSKEY, MICH.</textPath></text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="st label">
+    <svg viewBox="0 0 440 52" role="img" aria-label="A Michigan limited liability company">
+      <g filter="url(#diecut)">
+        <rect width="440" height="52" rx="6" fill="#111"/>
+        <text x="220" y="34" text-anchor="middle" fill="#fff" font-family="'Courier New',Courier,monospace" font-weight="700" font-size="21" textLength="400" lengthAdjust="spacing">A MICHIGAN LIMITED LIABILITY CO.</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="base" aria-hidden="true">Petoskey, Michigan</div>
 </main>
+
 <footer>
   <p>&copy; 2026 Grand Royale LLC. Petoskey, Michigan.</p>
-  <p>Angeleye, the Petoskey Commons, Grand Royale Pizza and Softcotton are businesses of Grand Royale LLC.</p>
+  <p><a href="https://angeleye.care/">Angeleye</a>, <a href="https://petoskeycommons.com/">the Petoskey Commons</a>, <a href="https://grandroyalepizza.com/">Grand Royale Pizza</a> and <a href="https://softcotton.co/">Softcotton</a> are businesses of Grand Royale LLC.</p>
 </footer>
 </body>
 </html>
