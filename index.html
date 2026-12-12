@@ -21,9 +21,9 @@
   .st { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r));
         display: flex; align-items: center; gap: 1.2cqw; width: max-content; color: inherit; text-decoration: none; }
   .st img { display: block; height: auto; }
-  .st { background: #fff; padding: 1.6cqw 2.2cqw; border-radius: 0.9cqw; box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 5px 10px rgba(0,0,0,.2); }
-  .pizza { padding: 1.2cqw; }
-  h1.st { padding: 2.2cqw 2.8cqw; }
+  .st { background: #fff; padding: 1.6cqw 2.2cqw; border-radius: 3cqw; box-shadow: 0 1px 1px rgba(0,0,0,.18), 0 5px 10px rgba(0,0,0,.2); }
+  .pizza { padding: 1.2cqw; border-radius: 3.4cqw; }
+  h1.st { padding: 2.4cqw 3.6cqw; }
   .st.commons, .st.cotton { background: none; padding: 0; border-radius: 0; box-shadow: none; filter: url(#diecut); }
   a.st:active { transform: rotate(var(--r)) translateY(-2px); }
   a.st:focus-visible { outline: 3px solid #1f4fa3; outline-offset: 12px; border-radius: 8px; }
@@ -46,7 +46,7 @@
 
   @media (max-width: 700px) {
     .sheet { aspect-ratio: auto; padding: 8vw 5vw 4vw; display: block; container-type: normal; }
-    .st { position: relative; left: auto; top: auto; margin: 0 0 9vw var(--m, 0); gap: 2.5vw; padding: 3vw 4vw; border-radius: 2vw; }
+    .st { position: relative; left: auto; top: auto; margin: 0 0 9vw var(--m, 0); gap: 2.5vw; padding: 3vw 4vw; border-radius: 6vw; }
     .pizza { padding: 2.5vw; } h1.st { padding: 4vw 5vw; } .st.commons, .st.cotton { padding: 0; }
     h1.st { font-size: 9.5vw; --m: 0; margin-bottom: 9vw; }
     .pizza   { --m: 22vw; } .pizza img { width: 54vw; }
@@ -65,9 +65,9 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="diecut" filterUnits="userSpaceOnUse" x="-300" y="-300" width="2400" height="1800" color-interpolation-filters="sRGB">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="fat"/>
-    <feGaussianBlur in="fat" stdDeviation="3.5" result="soft"/>
-    <feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="14" intercept="-6.5"/></feComponentTransfer>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="fat"/>
+    <feGaussianBlur in="fat" stdDeviation="6" result="soft"/>
+    <feComponentTransfer in="soft" result="edge"><feFuncA type="linear" slope="14" intercept="-3.5"/></feComponentTransfer>
     <feGaussianBlur in="edge" stdDeviation="4" result="sb"/>
     <feOffset in="sb" dy="4" result="so"/>
     <feComponentTransfer in="so" result="shadow"><feFuncA type="linear" slope="0.32"/></feComponentTransfer>
