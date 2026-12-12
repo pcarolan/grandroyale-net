@@ -14,43 +14,45 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; color: #111; overflow-x: hidden; font: 400 1rem/1.55 Figtree, system-ui, sans-serif;
-    background: #fdfdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 28 49'%3E%3Cpath fill='%23d3e4f2' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");
+    background: #fdfdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23d5e5f2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 34q7-11 14 0t14 0 14 0'/%3E%3Cpath d='M112 18l22 8-17 15z'/%3E%3Cpath d='M150 84l9-11 9 11 9-11 9 11'/%3E%3Cpath d='M34 104l8 21M27 118l21-8'/%3E%3Ccircle cx='98' cy='98' r='9'/%3E%3Cpath d='M62 168q16-18 30-2'/%3E%3Cpath d='M-12 178l12-9 12 9M188 178l12-9 12 9'/%3E%3Cpath d='M150 192q7-11 14 0t14 0M150-8q7-11 14 0t14 0'/%3E%3C/g%3E%3Cg fill='%23d5e5f2'%3E%3Cpath d='M70 62l20 5-14 14z'/%3E%3Ccircle cx='170' cy='38' r='5'/%3E%3Ccircle cx='22' cy='70' r='3'/%3E%3Ccircle cx='128' cy='140' r='3'/%3E%3Ccircle cx='140' cy='148' r='3'/%3E%3Ccircle cx='127' cy='155' r='3'/%3E%3Cpath d='M24 150h14v14h-14z' transform='rotate(18 31 157)'/%3E%3C/g%3E%3Cg fill='%23e2ecf3'%3E%3Cpath d='M176 120l16 12-19 7z'/%3E%3Ccircle cx='84' cy='130' r='6'/%3E%3Ccircle cx='88' cy='14' r='4'/%3E%3Cpath d='M0 46l9 9-9 9-9-9zM200 46l9 9-9 9-9-9z'/%3E%3C/g%3E%3C/svg%3E");
   }
 
-  .sheet { position: relative; width: 100%; aspect-ratio: 16 / 9; }
-  .st { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r)); filter: url(#diecut);
-        display: flex; align-items: center; gap: 1.4vw; width: max-content; color: inherit; text-decoration: none; }
+  .sheet { position: relative; width: min(100%, 860px); margin: 0 auto; aspect-ratio: 1; container-type: inline-size; }
+  .st { position: absolute; left: var(--x); top: var(--y); transform: rotate(var(--r));
+        display: flex; align-items: center; gap: 2cqw; width: max-content; color: inherit; text-decoration: none; }
   .st img { display: block; height: auto; }
+  h1.st, .st img, .st span { filter: url(#diecut); }
+  .st span { position: relative; }
   a.st:active { transform: rotate(var(--r)) translateY(-2px); }
   a.st:focus-visible { outline: 3px solid #1f4fa3; outline-offset: 12px; border-radius: 8px; }
 
-  h1.st { --x: 4%; --y: 8%; --r: -2deg; margin: 0; display: block; font-weight: 800; font-size: 6vw; line-height: 0.95; letter-spacing: -0.02em; }
+  h1.st { --x: 4%; --y: 5%; --r: -2deg; margin: 0; display: block; font-weight: 800; font-size: 9.5cqw; line-height: 0.95; letter-spacing: -0.02em; }
   h1.st small { display: block; margin-top: 0.5em; font-size: 0.3em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 
-  .pizza   { --x: 68%; --y: 6%;  --r: 5deg; }
-  .pizza img { width: 26vw; }
-  .commons { --x: 33%; --y: 36%; --r: 2deg; }
-  .commons img { width: 8.5vw; }
-  .commons span { font-family: "Playfair Display", "Bodoni 72", Didot, Georgia, serif; font-weight: 900; font-size: 3.5vw; line-height: 1; letter-spacing: 0.01em; color: #1a1915; white-space: nowrap; }
-  .angel   { --x: 5%;  --y: 62%; --r: -4deg; }
-  .angel img { width: 10vw; }
-  .angel span { font: 700 5vw/1 Figtree, system-ui, sans-serif; letter-spacing: -0.02em; color: #2b4a70; }
-  .cotton  { --x: 57%; --y: 68%; --r: -3deg; }
-  .cotton img { width: 7.5vw; }
-  .cotton span { font: 700 6.2vw/1 Gaegu, Figtree, system-ui, sans-serif; letter-spacing: -0.01em; color: #1f2327; -webkit-text-stroke: 0.05em currentColor; }
+  .pizza   { --x: 57%; --y: 22%; --r: 5deg; }
+  .pizza img { width: 38cqw; }
+  .commons { --x: 4%;  --y: 29%; --r: -3deg; flex-direction: column; align-items: flex-start; }
+  .commons img { width: 13cqw; }
+  .commons span { font-family: "Playfair Display", "Bodoni 72", Didot, Georgia, serif; font-weight: 900; font-size: 4cqw; line-height: 1; letter-spacing: 0.01em; color: #1a1915; white-space: nowrap; }
+  .angel   { --x: 42%; --y: 54%; --r: 3deg; }
+  .angel img { width: 14cqw; }
+  .angel span { font: 700 7cqw/1 Figtree, system-ui, sans-serif; letter-spacing: -0.02em; color: #2b4a70; }
+  .cotton  { --x: 6%;  --y: 75%; --r: -3deg; }
+  .cotton img { width: 11cqw; }
+  .cotton span { font: 700 9cqw/1 Gaegu, Figtree, system-ui, sans-serif; letter-spacing: -0.01em; color: #1f2327; -webkit-text-stroke: 0.05em currentColor; }
   .cotton span b { font-weight: inherit; color: #4f6f96; }
 
   @media (max-width: 700px) {
-    .sheet { aspect-ratio: auto; padding: 8vw 5vw 4vw; display: block; }
+    .sheet { aspect-ratio: auto; padding: 8vw 5vw 4vw; display: block; container-type: normal; }
     .st { position: relative; left: auto; top: auto; margin: 0 0 11vw var(--m, 0); gap: 3vw; }
-    h1.st { font-size: 13.5vw; --m: 0; }
-    .pizza   { --m: 26vw; } .pizza img { width: 64vw; }
-    .commons { --m: 0; flex-direction: column; align-items: flex-start; } .commons img { width: 24vw; } .commons span { font-size: 8.6vw; }
-    .angel   { --m: 9vw; } .angel img { width: 24vw; } .angel span { font-size: 12vw; }
-    .cotton  { --m: 2vw; } .cotton img { width: 18vw; } .cotton span { font-size: 15vw; }
+    h1.st { font-size: 10.5vw; --m: 0; margin-bottom: 17vw; }
+    .pizza   { --m: 22vw; } .pizza img { width: 58vw; }
+    .commons { --m: 0; } .commons img { width: 24vw; } .commons span { font-size: 6.6vw; }
+    .angel   { --m: 8vw; } .angel img { width: 20vw; } .angel span { font-size: 10vw; }
+    .cotton  { --m: 2vw; } .cotton img { width: 16vw; } .cotton span { font-size: 12.5vw; }
   }
 
-  footer { padding: 1.5rem 4% 2.5rem; background: #111; color: #c9c4ba; font-size: 0.875rem; }
+  footer { padding: 1.5rem max(4%, calc((100% - 860px) / 2 + 2rem)) 2.5rem; background: #111; color: #c9c4ba; font-size: 0.875rem; }
   footer p { margin: 0 0 0.5rem; max-width: 60rem; }
   footer a { color: #fff; }
   @media (prefers-reduced-motion: reduce) { a.st:active { transform: rotate(var(--r)); } }
